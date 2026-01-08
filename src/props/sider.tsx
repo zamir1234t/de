@@ -45,8 +45,7 @@ const SidebarMenu: React.FC<SidebarMenuProps> = ({ open, activeIndex, onItemClic
         />
       ))}
       <Snowfall />
-     
-      <FooterMenu open={open} onSettingsClick={() => {}} />
+      <FooterMenu open={open} onSettingsClick={() => {}}  />
     </div>
   );
 };

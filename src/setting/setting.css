@@ -1,5 +1,5 @@
 .panel-footer {
-  margin-top: 280px;
+  margin-top: 270px;
   padding-bottom: 20px;
   display: flex;
 }
@@ -50,4 +50,10 @@
    padding: 16px 0;
               flex: 1;
               overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .panel-footer{
+    margin-top: 80px;
+  }
 }
