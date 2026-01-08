@@ -1,0 +1,472 @@
+/* В существующий index.css добавляем или исправляем */
+
+/* Светлая тема (по умолчанию уже есть) */
+body.light {
+  background-color: #ffffff;
+  color: #333333;
+}
+
+body.light .App {
+  background-color: #ffffff;
+  color: #333333;
+}
+
+body.light .dashBoard-all-slider {
+  background-color: #f5f5f5 !important;
+  border-right: 1px solid #e0e0e0;
+}
+
+body.light .menu-item,
+body.light .menu-item p,
+body.light .menu-item span {
+  color: #333333 !important;
+}
+
+body.light .menu-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light .menu-item.active {
+  background-color: rgba(151, 48, 202, 0.1);
+}
+
+body.light .menu-item.active,
+body.light .menu-item.active p,
+body.light .menu-item.active span {
+  color: #9730ca !important;
+}
+
+body.light .dash {
+  background-color: #ffffff;
+}
+
+/* Иконки в светлой теме */
+body.light .menu-item svg {
+  color: #333333 !important;
+}
+
+body.light .menu-item.active svg {
+  color: #9730ca !important;
+}
+
+/* Тёмная тема */
+body.dark {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+body.dark .App {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+/* Темная тема для боковой панели - ВАЖНО: !important */
+body.dark .dashBoard-all-slider {
+  background-color: #2d2d2d !important;
+  border-right: 1px solid #404040;
+}
+
+/* Темная тема для текста меню - ВАЖНО: !important */
+body.dark .menu-item,
+body.dark .menu-item p,
+body.dark .menu-item span,
+body.dark .dashBoard-all-slider .menu-item,
+body.dark .dashBoard-all-slider .menu-item p,
+body.dark .dashBoard-all-slider .menu-item span {
+  color: #ffffff !important;
+}
+
+body.dark .menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark .menu-item.active {
+  background-color: rgba(151, 48, 202, 0.2);
+}
+
+body.dark .menu-item.active,
+body.dark .menu-item.active p,
+body.dark .menu-item.active span {
+  color: #b366e6 !important;
+}
+
+/* Иконки в темной теме */
+body.dark .menu-item svg {
+  color: #ffffff !important;
+}
+
+body.dark .menu-item.active svg {
+  color: #b366e6 !important;
+}
+
+body.dark .dash {
+  background-color: #1a1a1a;
+}
+
+/* Общие стили для плавного перехода */
+body, .App, .dashBoard-all-slider, .menu-item, .dash {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Дополнительные стили для темной темы */
+body.dark .test-page,
+body.dark .city-page,
+body.dark .work-page,
+body.dark .resto-page,
+body.dark .map-page,
+body.dark .category-page {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+  background-color: #2d2d2d;
+  color: #ffffff;
+  border-color: #404040;
+}
+
+body.dark .card {
+  background-color: #2d2d2d;
+  border-color: #404040;
+}
+
+/* Общие стили */
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.dashBoard-all-slider {
+  width: 100%;
+  height: 100vh;
+}
+
+.shider p {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* .shiders button {
+  background: transparent;
+} */
+
+.icon {
+  transition: transform 0.5s ease;
+}
+
+.icon-closed {
+  transform: rotate(-180deg);
+}
+
+.dashBoard-all-slider {
+  transition: 0.5s ease;
+  overflow: hidden;
+}
+
+.dashBoard-all-slider.closed {
+  height: 90px;
+}
+
+.panel-content {
+  animation: slide 0.5s ease;
+  overflow: hidden;
+}
+
+.panel-content p {
+  margin-left: 10px;
+}
+
+.flesh {
+  color: grey;
+}
+
+.flesh:hover {
+  color: blueviolet;
+}
+
+.App {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+.dash {
+  flex: 1;
+  padding: 20px;
+  background-color: grey;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.resize-handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  cursor: ew-resize;
+  /* background-color: transparent; */
+}
+
+.name-Link {
+  color: inherit;
+}
+
+/* анимация для панели */
+@keyframes slide {
+  from { opacity: 0.5; transform: translateY(-40px); }
+  to { opacity: 0.9; transform: translateY(0); }
+}
+
+/* Медиа-запросы для мобильных - ДОБАВЛЯЕМ ТЕМУ ДЛЯ МОБИЛЬНЫХ */
+
+/* Мобильное меню - только CSS изменения */
+@media (max-width: 768px) {
+  .App {
+    flex-direction: column;
+  }
+  
+  /* Светлая тема для мобильных */
+  body.light .dashBoard-all-slider {
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  
+  body.light .dashBoard-all-slider .menu-item,
+  body.light .dashBoard-all-slider .menu-item p,
+  body.light .dashBoard-all-slider .menu-item span {
+    color: #333333 !important;
+  }
+  
+  /* Темная тема для мобильных - ВАЖНО! */
+  body.dark .dashBoard-all-slider {
+    background-color: #2d2d2d !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  
+  body.dark .dashBoard-all-slider .shiders p,
+  body.dark .dashBoard-all-slider .panel-content,
+  body.dark .dashBoard-all-slider .menu-item,
+  body.dark .dashBoard-all-slider .menu-item p,
+  body.dark .dashBoard-all-slider .menu-item span {
+    color: #ffffff !important;
+  }
+  
+  .dashBoard-all-slider {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 60px;
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    overflow: visible !important;
+  }
+  
+  .dashBoard-slider {
+    height: auto !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+  
+  .dash {
+    width: 100%;
+    margin-top: 60px;
+    height: calc(100vh - 60px);
+    padding: 15px;
+  }
+  
+  .resize-handle {
+    display: none;
+  }
+  
+  .shiders {
+    padding: 10px 15px;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 60px;
+    display: flex !important;
+  }
+  
+  .shiders button {
+    order: 2;
+    margin: 0 !important;
+  }
+  
+  .shiders p {
+    order: 1;
+    margin: 0 !important;
+    font-size: 18px;
+    font-weight: 600;
+    display: block !important;
+  }
+  
+  .panel-content {
+    position: absolute !important;
+    top: 60px !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    padding: 10px 15px !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 999;
+    width: 100% !important;
+    box-sizing: border-box;
+    display: none !important; /* По умолчанию скрыто */
+  }
+  
+  /* Фон панели в темной теме на мобильных */
+  body.dark .panel-content {
+    background-color: #2d2d2d !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+  
+  /* Фон панели в светлой теме на мобильных */
+  body.light .panel-content {
+    background-color: #ffffff !important;
+  }
+  
+  /* Когда сайдбар открыт (open = true) */
+  .dashBoard-all-slider.open .panel-content {
+    display: block !important;
+  }
+  
+  /* Когда сайдбар закрыт (open = false) */
+  .dashBoard-all-slider.closed .panel-content {
+    display: none !important;
+  }
+  
+  .menu-item {
+    width: 100% !important;
+    margin-bottom: 5px;
+    padding: 12px 15px !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  
+  .menu-item p {
+    display: block !important;
+    margin-left: 10px;
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .menu-item:last-child {
+    margin-bottom: 0;
+  }
+  
+  .house {
+    width: 24px !important;
+    height: 24px !important;
+    flex-shrink: 0;
+  }
+  
+  /* Бургер меню вместо кнопки */
+  .flore {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    cursor: pointer;
+  }
+  
+  body.light .flore {
+    background: #f5f5f5;
+  }
+  
+  body.dark .flore {
+    background: #404040;
+    border-color: #555;
+  }
+  
+  .flore:hover {
+    background: #e0e0e0;
+  }
+  
+  /* Анимация бургера */
+  .flesh {
+    transition: transform 0.3s ease;
+  }
+  
+  body.dark .flesh {
+    color: #ffffff !important;
+  }
+  
+  .dashBoard-all-slider.closed .flesh {
+    transform: rotate(0deg);
+  }
+  
+  .dashBoard-all-slider.open .flesh {
+    transform: rotate(180deg);
+  }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 480px) {
+  .dashBoard-all-slider {
+    min-height: 55px;
+  }
+  
+  .dash {
+    margin-top: 55px;
+    height: calc(100vh - 55px);
+    padding: 10px;
+  }
+  
+  .shiders {
+    padding: 8px 10px;
+    min-height: 55px;
+  }
+  
+  .shiders p {
+    font-size: 16px;
+  }
+  
+  .panel-content {
+    top: 55px !important;
+    padding: 8px 10px !important;
+  }
+  
+  .menu-item {
+    padding: 10px 12px !important;
+    font-size: 14px;
+  }
+  
+  .house {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+/* Скролл для мобильного меню */
+.panel-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.panel-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.panel-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 2px;
+}
+
+/* Темная тема для скролла */
+body.dark .panel-content::-webkit-scrollbar-track {
+  background: #404040;
+}
+
+body.dark .panel-content::-webkit-scrollbar-thumb {
+  background: #666;
+}
