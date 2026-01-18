@@ -1,21 +1,15 @@
-
-// SidebarMenu.tsx
 import React from 'react';
 import MenuItem from './MenuItem';
-import { House, Flag, Building2, CalendarClock, Utensils, MapPinned, Logs,  } from 'lucide-react';
+import { House, Flag, Building2, CalendarClock, Utensils, MapPinned, Logs } from 'lucide-react';
 import FooterMenu from '../setting/FooterMenu';
-import Snowfall from 'react-snowfall'
-
-
-
+import Snowfall from 'react-snowfall';
+import  useLocalStorage from './hook/hook'
 
 interface SidebarMenuProps {
   open: boolean;
   activeIndex: number;
   onItemClick: (index: number) => void;
 }
-
-
 
 const menuItems = [
   { to: "/", icon: House, label: "главная" },
@@ -28,7 +22,15 @@ const menuItems = [
 ];
 
 const SidebarMenu: React.FC<SidebarMenuProps> = ({ open, activeIndex, onItemClick }) => {
+  const [showSnow, setShowSnow] = useLocalStorage<boolean>('showShow', true)
 
+  const stopSnowfall = () => {
+    setShowSnow(false);
+  };
+
+  const startSnowfall = () => {
+    setShowSnow(true);
+  };
 
   return (
     <div className="panel-content m-2">
@@ -44,8 +46,14 @@ const SidebarMenu: React.FC<SidebarMenuProps> = ({ open, activeIndex, onItemClic
           onClick={onItemClick}
         />
       ))}
-      <Snowfall />
-      <FooterMenu open={open} onSettingsClick={() => {}}  />
+
+      {showSnow && <Snowfall />}
+
+      <FooterMenu 
+        open={open} 
+        onStopSnow={stopSnowfall}
+        onStartSnow={startSnowfall} 
+      />
     </div>
   );
 };

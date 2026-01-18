@@ -23,7 +23,7 @@ const MenuItem: React.FC<MenuItemProps> = ({
   onClick
 }) => {
   const isActive = activeIndex === index;
-  
+
   const itemStyle: React.CSSProperties = {
     transition: "0.3s",
     cursor: "pointer",
@@ -32,17 +32,17 @@ const MenuItem: React.FC<MenuItemProps> = ({
     marginBottom: !open && index > 0 ? "5px" : "0",
     width: "100%",
     display: "flex",
-    alignItems: "center",  
+    alignItems: "center",
 
   };
 
   return (
-    <Link 
-      to={to} 
+    <Link
+      to={to}
       style={{ textDecoration: 'none' }}
       title={!open ? label : undefined}
     >
-      <div 
+      <div
         className={`menu-item ${isActive ? 'active' : ''}`}
         onClick={() => onClick(index)}
         style={itemStyle}

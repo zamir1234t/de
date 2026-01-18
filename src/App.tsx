@@ -12,7 +12,7 @@ function App() {
   const [isResizing, setIsResizing] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
-  const { theme } = useTheme(); // Добавьте эту строку
+  const { theme } = useTheme(); 
   
   const [activeIndex, setActiveIndex] = useState<number>(() => {
     const savedIndex = localStorage.getItem("activeButtonIndex");
@@ -24,7 +24,7 @@ function App() {
   });
 
   // Определение активного индекса на основе пути
-  const getActiveIndexFromPath = useCallback((pathname: string): number => {
+const getActiveIndexFromPath = useCallback((pathname: string): number => {
     if (pathname === '/') return 0;
     if (pathname === '/test' || pathname.includes('/test')) return 1;
     if (pathname === '/city' || pathname.includes('/city')) return 2;
@@ -33,7 +33,7 @@ function App() {
     if (pathname === '/map' || pathname.includes('/map')) return 5;
     if(pathname === '/category' || pathname.includes('/category')) return 6;
     return 0;
-  }, []);
+  }, []) 
 
   // Обновляем активный индекс при изменении URL
   useEffect(() => {
@@ -73,7 +73,7 @@ function App() {
         setOpen(newWidth >= 150);
       }
     }
-  }, [isResizing]);
+  }, [isResizing])
 
   useEffect(() => {
     if (isResizing) {
@@ -104,7 +104,7 @@ function App() {
     <div className={`App ${theme}`} > 
       <div 
         ref={sidebarRef}
-        className={`dashBoard-all-slider ${open ? "open" : "closed"} ${isResizing ? "resizing" : ""} ${theme}`} // И здесь
+        className={`dashBoard-all-slider ${open ? "open" : "closed"} ${isResizing ? "resizing" : ""} ${theme}`} 
         style={{
           width: `${sidebarWidth}px`,
           minWidth: open ? '50px' : '60px',

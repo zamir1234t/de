@@ -1,25 +1,38 @@
-// FooterMenu.tsx
-import React, {  useState } from 'react';
-import { Settings, User, LogOut, Moon, Sun, Bell, HelpCircle, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { Settings,   Moon, Sun,  HelpCircle, X,  WifiSync , Power} from 'lucide-react';
 import { useTheme } from '../context/context';
 import './setting.css'
-import Snowfall from 'react-snowfall'
+
+
+
 
 interface FooterMenuProps {
   open: boolean;
-  onSettingsClick: () => void;
+  onStopSnow:() => void
+  onStartSnow: () => void
 }
 
-const FooterMenu: React.FC<FooterMenuProps> = ({ open, onSettingsClick }) => {
+const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }) => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const [showWave, setShowWave] = useState(false);
 
+   const resets = () => {
+    const confirmed = window.confirm(
+      'Подтвердите сброс\n\nВы уверены, что хотите сбросить настройки?'
+    );
+    if (confirmed) {
+      localStorage.clear();
+      window.location.reload();
+    }
+  }
+
+  
   const menuItems = [
-    { icon: User, label: 'Профиль', onClick: () => console.log('Профиль') },
-    { icon: Settings, label: 'Настройки', onClick: onSettingsClick },
-    { icon: Bell, label: 'Уведомления', onClick: () => console.log('Уведомления') },
     { icon: HelpCircle, label: 'Помощь', onClick: () => console.log('Помощь') },
+    { icon: WifiSync, label: 'Сбросить настройки', onClick: resets, color: '#ffc107' },
+    { icon: X, label: 'Отключить снег', onClick: () => { onStopSnow(); }, },
+    { icon: Power, label: 'включить снег', onClick: () => { onStartSnow(); }, },
     { 
       icon: theme === 'light' ? Sun : Moon,
       label: theme === 'light' ? 'Темная тема' : 'Светлая тема',
@@ -31,16 +44,17 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onSettingsClick }) => {
         setTimeout(() => setShowWave(false), 1000);
       },
     },
-    { icon: LogOut, label: 'Выйти', onClick: () => console.log('Выйти'), color: '#dc3545' },
+   
   ];
-
+  
+ 
   return (
     <>
     
       {showWave && <div className="theme-wave" />}
       
       {/* КНОПКА */}
-      <div className='panel-footer' >
+      <div className={`panel-footer ${theme}`} >
         <div 
           onClick={() => setIsDrawerOpen(true)}
           style={{
@@ -88,7 +102,7 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onSettingsClick }) => {
               </button>
             </div>
 
-            <div className='drawer-content'>
+            <div className={`drawer-content ${theme}`} >
               {menuItems.map((item, index) => (
                 <div
                   key={index}
@@ -118,9 +132,6 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onSettingsClick }) => {
               ))}
             </div>
           <div className="show" style={{color: 'red'}}>
-              <Snowfall 
-               snowflakeCount={200}
-              />
           </div>
           </div>
         </>
